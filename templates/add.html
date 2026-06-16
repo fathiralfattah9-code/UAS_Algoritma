@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tambah Mahasiswa - Manajemen Data Mahasiswa</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Tambah Mahasiswa</h1>
+        <p>Isi data mahasiswa baru, lalu klik Simpan untuk menambah ke daftar.</p>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-area">
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      <section class="card">
+        <form action="/add" method="post" class="form-grid">
+
+
+          <label for="name">Nama</label>
+          <input id="name" name="name" type="text" required />
+
+          <label for="student_id">NIM (format 12 digit, misal 241011450454)</label>
+          <input id="student_id" name="student_id" type="text" maxlength="12" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+
+          <label for="major">Jurusan</label>
+          <input id="major" name="major" type="text" required />
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Simpan</button>
+            <button type="reset" class="btn secondary">Reset</button>
+            <a class="btn" href="/">Kembali</a>
+          </div>
+        </form>
+      </section>
+
+      <footer>
+        <p>Backend: Python Flask | Frontend: HTML + CSS Vanila | File I/O dengan JSON</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manajemen Data Mahasiswa</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header-row">
+        <div>
+          <h1>Manajemen Data Mahasiswa</h1>
+        </div>
+        <a class="btn danger" href="/logout">Logout</a>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-area">
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      <section class="card action-card">
+        <div class="card-row">
+          <div>
+            <h2>Data Mahasiswa</h2>
+            <p>Kelola data mahasiswa: cari, urut, edit, atau hapus.</p>
+          </div>
+          <a class="btn primary" href="/add">Tambah Mahasiswa</a>
+        </div>
+      </section>
+
+      <section class="card search-panel">
+        <h2>Pencarian dan Pengurutan</h2>
+        <form method="get" action="/dashboard" class="form-inline">
+          <input type="text" name="search" placeholder="Cari NIM, nama, atau email" value="{{ search_query }}" />
+          <select name="search_type">
+            <option value="name" {% if search_type == 'name' %}selected{% endif %}>Nama</option>
+            <option value="id" {% if search_type == 'id' %}selected{% endif %}>NIM</option>
+            <option value="email" {% if search_type == 'email' %}selected{% endif %}>Email</option>
+          </select>
+          <select name="sort_type">
+            <option value="id_insertion" {% if sort_type == 'id_insertion' %}selected{% endif %}>Urut NIM (Insertion)</option>
+            <option value="name_merge" {% if sort_type == 'name_merge' %}selected{% endif %}>Urut Nama (Merge)</option>
+            <option value="name_bubble" {% if sort_type == 'name_bubble' %}selected{% endif %}>Urut Nama (Bubble)</option>
+            <option value="id_shell" {% if sort_type == 'id_shell' %}selected{% endif %}>Urut NIM (Shell)</option>
+          </select>
+          <div class="form-actions">
+            <button type="submit" class="btn secondary">Terapkan</button>
+            <button type="reset" class="btn secondary">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Daftar Mahasiswa</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Jurusan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if students %}
+              {% for student in students %}
+              <tr>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.major }}</td>
+                <td class="actions">
+                  <a class="btn small" href="/edit/{{ student.student_id }}">Edit</a>
+                  <a class="btn small danger" href="/delete/{{ student.student_id }}">Hapus</a>
+                </td>
+              </tr>
+              {% endfor %}
+              {% else %}
+              <tr>
+                <td colspan="5">Belum ada mahasiswa. Tambahkan data di atas.</td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {% if edit_student %}
+      <section class="card">
+        <h2>Edit Mahasiswa</h2>
+        <form action="/edit/{{ edit_student.student_id }}" method="post" class="form-grid">
+          <label>NIM</label>
+          <input type="text" value="{{ edit_student.student_id }}" disabled />
+
+          <label for="name">Nama</label>
+          <input id="name" name="name" type="text" value="{{ edit_student.name }}" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" value="{{ edit_student.email }}" required />
+
+          <label for="major">Jurusan</label>
+          <input id="major" name="major" type="text" value="{{ edit_student.major }}" required />
+
+          <button type="submit" class="btn primary">Perbarui</button>
+          <a class="btn secondary" href="/">Batal</a>
+        </form>
+      </section>
+      {% endif %}
+
+      <footer>
+        <p>Backend: Python Flask | Frontend: HTML + CSS Vanila | File I/O dengan JSON</p>
+      </footer>
+    </div>
+  </body>
+</html>
